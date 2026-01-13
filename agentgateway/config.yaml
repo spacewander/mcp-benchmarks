@@ -1,0 +1,12 @@
+config:
+  workerThreads: "4"
+binds:
+- port: 3000
+  listeners:
+  - routes:
+    - backends:
+      - mcp:
+          targets:
+          - name: rust-upstream
+            mcp:
+              host: http://upstream-rs:8080/mcp
